@@ -1,6 +1,6 @@
 # Flood segmentation on an unseen event: CNN vs fixed VH threshold
 
-[![DOI]]([https://doi.org/10.5281/zenodo.XXXXXXX](https://zenodo.org/records/25538259?token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6Ijk4OWRhYmVlLTE0MzQtNDhiZi05ZDc1LTFkM2E2M2FiYTY2ZiIsImRhdGEiOnt9LCJyYW5kb20iOiJiYmI3MTQwMWI0YWYzYzRkNDk2NjM0NjZjMDY0Y2I4NCJ9.BvS_fPK2rpyuqxmowEyZClQ9Y33q7MEaMNSAAYTaNQPaPOeyhtYKEmgVw07XfPertrv3rGp0XjpvdiVh2oC0oQ)).
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)]([https://doi.org/10.5281/zenodo.XXXXXXX](https://zenodo.org/records/25538259?token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6Ijk4OWRhYmVlLTE0MzQtNDhiZi05ZDc1LTFkM2E2M2FiYTY2ZiIsImRhdGEiOnt9LCJyYW5kb20iOiJiYmI3MTQwMWI0YWYzYzRkNDk2NjM0NjZjMDY0Y2I4NCJ9.BvS_fPK2rpyuqxmowEyZClQ9Y33q7MEaMNSAAYTaNQPaPOeyhtYKEmgVw07XfPertrv3rGp0XjpvdiVh2oC0oQ))
 
 Pattern Recognition project (Phase 2), Group 16: Rehan Manzoor, Usman Iqbal.
 We map floods in Sentinel-1 radar images and compare a fixed-threshold baseline, a CNN trained from scratch and a transfer-learning CNN. Every method is tested on a whole flood event (Bolivia) that was never used for training or tuning.
