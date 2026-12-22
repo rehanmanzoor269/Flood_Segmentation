@@ -6,6 +6,16 @@ from torch.utils.data import Dataset
 from data import read_tile, prepare
 
 
+def build_model(arch="unet", in_ch=2, base=32, pretrained=True):
+    """arch='unet': our own U-Net trained from scratch.
+    arch='resnet34' (or any smp encoder name): TRANSFER LEARNING - U-Net with an ImageNet-pretrained encoder.
+    The pretrained first conv layer is adapted to the SAR input channels by segmentation_models_pytorch."""
+    if arch == "unet":
+        return UNet(in_ch, base)
+    import segmentation_models_pytorch as smp
+    return smp.Unet(encoder_name=arch, encoder_weights="imagenet" if pretrained else None, in_channels=in_ch, classes=1)
+
+
 def normalize(s1):
     return (np.clip(s1, -40, 10) + 15.0) / 15.0
 
@@ -42,10 +52,10 @@ def predict_prob(model, s1, device):
 
 @torch.no_grad()
 def predict_prob_x(model, x_np, device):
-    """x_np: prepared input (C,H,W) -> flood probability (H,W). Pads to a multiple of 16."""
+    """x_np: prepared input (C,H,W) -> flood probability (H,W). Pads to a multiple of 32."""
     x = torch.from_numpy(x_np).unsqueeze(0).to(device)
     H, W = x.shape[-2:]
-    ph, pw = (-H) % 16, (-W) % 16
+    ph, pw = (-H) % 32, (-W) % 32
     x = F.pad(x, (0, pw, 0, ph), mode="reflect")
     return torch.sigmoid(model(x))[0, 0, :H, :W].cpu().numpy()
 

@@ -7,7 +7,7 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from data import read_tile, prepare
 from metrics import Counts
-from model import UNet, predict_prob_x
+from model import build_model, predict_prob_x
 from train_unet import get_device
 
 
@@ -43,7 +43,7 @@ if __name__ == "__main__":
     dev = get_device()
     ck = torch.load(out / f"unet_{a.tag}.pt", map_location=dev)
     norm, jrc, thr = ck.get("norm", "fixed"), ck.get("jrc", False), a.thr if a.thr is not None else ck.get("thr", 0.5)
-    net = UNet(3 if jrc else 2, ck["base"]).to(dev); net.load_state_dict(ck["model"]); net.eval()
+    net = build_model(ck.get("arch", "unet"), 3 if jrc else 2, ck["base"], pretrained=False).to(dev); net.load_state_dict(ck["model"]); net.eval()
 
     cs = {k: Counts() for k in ("baseline", "baseline_masked", "unet")}
     pt = {k: [] for k in cs}
