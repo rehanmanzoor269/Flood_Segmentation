@@ -64,3 +64,4 @@ def roc_from_hist(pos_hist, neg_hist):
     tpr = np.r_[0.0, tp / max(tp[-1], 1)]
     fpr = np.r_[0.0, fp / max(fp[-1], 1)]
     return fpr, tpr, float(np.sum((fpr[1:] - fpr[:-1]) * (tpr[1:] + tpr[:-1]) / 2))
+

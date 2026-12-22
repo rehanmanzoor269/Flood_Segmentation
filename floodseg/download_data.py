@@ -56,3 +56,4 @@ if __name__ == "__main__":
                 print(f"  {i}/{len(items)}")
     n = len(list((DEST / "S1Hand").glob("*_S1Hand.tif")))
     print(f"Done. {n} S1 tiles in {DEST / 'S1Hand'} (expect 446). Failed files: {len(items) - ok}")
+

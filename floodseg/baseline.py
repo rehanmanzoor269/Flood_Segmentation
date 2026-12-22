@@ -31,3 +31,4 @@ if __name__ == "__main__":
     c, i, cuts, ious = select_cutoff(a.root, split["val"])
     json.dump({"cutoff_db": c, "val_iou": i, "cutoffs_tested": cuts, "val_iou_curve": ious}, open(a.out, "w"), indent=1)
     print(f"Selected VH cutoff = {c:.2f} dB, validation flood IoU = {i:.4f}")
+

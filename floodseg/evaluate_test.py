@@ -84,3 +84,4 @@ if __name__ == "__main__":
     fig.suptitle(f"{t} | red = false flood over permanent water, yellow = other FP, orange = missed flood", fontsize=10)
     fig.tight_layout(); fig.savefig(out / f"bolivia_comparison{suffix}.png", dpi=150)
     print("figure:", out / f"bolivia_comparison{suffix}.png", "| tile:", t)
+

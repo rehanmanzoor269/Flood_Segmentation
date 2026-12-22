@@ -100,3 +100,4 @@ if __name__ == "__main__":
     json.dump({"args": vars(a), "history": hist, "best_epoch": ck["epoch"], "best_val_iou_at_0.5": best,
                "thr": thr, "val_iou_at_thr": v_at_thr}, open(out / f"train_log_{a.tag}.json", "w"), indent=1)
     print(f"saved {ckpath} | val IoU = {v_at_thr:.4f}")
+

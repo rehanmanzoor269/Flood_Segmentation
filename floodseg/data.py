@@ -107,3 +107,4 @@ if __name__ == "__main__":
     ap.add_argument("--out", default="outputs/split.json")
     a = ap.parse_args()
     make_split(a.root, a.out)
+
