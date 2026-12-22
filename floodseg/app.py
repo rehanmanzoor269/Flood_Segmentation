@@ -13,15 +13,16 @@ import torch
 from data import read_tile, prepare
 from evaluate_test import overlay
 from metrics import Counts
-from model import UNet, predict_prob_x
+from model import build_model, predict_prob_x
 
-OUT, ROOT = Path("../outputs"), Path("data/HandLabeled")
+OUT, ROOT = Path("outputs"), Path("data/HandLabeled")
 st.set_page_config(page_title="Flood mapping from Sentinel-1 radar", layout="wide")
 st.title("Flood mapping from satellite radar")
 st.caption("Group 16 | U-Net vs a fixed VH threshold, tested on the unseen Bolivia flood (Sen1Floods11)")
 
 LABELS = {"best": "Original U-Net (SAR only)", "v2": "Improved U-Net v2 (SAR only)",
-          "v2jrc": "Extension v2+JRC (adds permanent-water map)"}
+          "v2jrc": "Extension v2+JRC (adds permanent-water map)",
+          "tl": "Transfer learning (ResNet-34 encoder, ImageNet)"}
 tags = sorted(p.stem[5:] for p in OUT.glob("unet_*.pt"))
 
 
@@ -29,7 +30,7 @@ tags = sorted(p.stem[5:] for p in OUT.glob("unet_*.pt"))
 def load_model(tag):
     ck = torch.load(OUT / f"unet_{tag}.pt", map_location="cpu")
     jrc = ck.get("jrc", False)
-    m = UNet(3 if jrc else 2, ck["base"]); m.load_state_dict(ck["model"]); m.eval()
+    m = build_model(ck.get("arch", "unet"), 3 if jrc else 2, ck["base"], pretrained=False); m.load_state_dict(ck["model"]); m.eval()
     return m, ck.get("norm", "fixed"), jrc, float(ck.get("thr", 0.5))
 
 
