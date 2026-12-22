@@ -1,0 +1,44 @@
+{
+ "n_test_tiles": 15,
+ "vh_cutoff_db": -24.5,
+ "unet_epoch": 48,
+ "unet_settings": {
+  "norm": "tile",
+  "jrc_input": false,
+  "threshold": 0.45
+ },
+ "baseline": {
+  "tp": 201780,
+  "fp": 43774,
+  "fn": 220170,
+  "pw_total": 29951,
+  "pw_fp": 15970,
+  "flood_iou_pct": 43.326090130635315,
+  "pw_fpr_pct": 53.32042335815165,
+  "mean_tile_iou_pct": 21.237059142669256
+ },
+ "baseline_masked": {
+  "tp": 201780,
+  "fp": 27081,
+  "fn": 220170,
+  "pw_total": 29951,
+  "pw_fp": 0,
+  "flood_iou_pct": 44.936763831450385,
+  "pw_fpr_pct": 0.0,
+  "mean_tile_iou_pct": 22.567502018253098
+ },
+ "unet": {
+  "tp": 294985,
+  "fp": 119858,
+  "fn": 126965,
+  "pw_total": 29951,
+  "pw_fp": 25014,
+  "flood_iou_pct": 54.44456338776836,
+  "pw_fpr_pct": 83.51641013655637,
+  "mean_tile_iou_pct": 33.004008967474384
+ },
+ "difference_pp": {
+  "flood_iou": 11.118473257133047,
+  "pw_fpr": 30.195986778404723
+ }
+}
